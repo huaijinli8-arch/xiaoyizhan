@@ -1,0 +1,17 @@
+name = "xiaoyizhan"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+# 前端构建产物由 Worker 一起托管，无需单独部署 Pages
+[assets]
+directory = "../app/dist"
+binding = "ASSETS"
+# SPA 路由回退：未知路径返回 index.html
+not_found_handling = "single-page-application"
+
+# 在 Cloudflare 控制台创建 D1 数据库后，把 database_id 替换成真实值
+[[d1_databases]]
+binding = "DB"
+database_name = "xiaoyizhan-db"
+database_id = "3043966b-2e41-441e-8222-d929e60c0e18"
